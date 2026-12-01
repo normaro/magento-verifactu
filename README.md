@@ -94,6 +94,11 @@ fixing the data a **Resend** button sends it.
 - A credit memo whose invoice was not issued, a second credit memo for the same invoice, or a
   credit memo above the invoice total.
 
+## Known issues
+
+- 0.1.x: a simplified sale becomes a full invoice when the Quaderno contact already has a tax ID
+  ([#1](https://github.com/normaro/magento-verifactu/issues/1)). To be fixed in 0.2.0.
+
 ## Limitations of v0.1
 
 - One credit memo per invoice.
