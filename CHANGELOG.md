@@ -5,15 +5,21 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A Spanish sale without NIF below the simplified-invoice threshold could become a full invoice:
+  Quaderno issues one when the contact has a tax ID (for example from an earlier order with NIF),
+  even if the sale has none, and without a contact ID it finds that contact by email. Such a sale now
+  always names a Quaderno contact without a tax ID. The contact is checked right before sending
+  (`GET /contacts/{id}`) and replaced by a new one if it has got a tax ID or no longer exists. A
+  registered customer keeps one contact for these sales, next to the one for other sales (new
+  column `verifactu_customer_contact.simplified_contact_id`); a guest gets a new contact per sale. The
+  contact ID is saved on the document before sending, for retries and Resend. The email is still sent.
+
 ### Changed
 
-- Spanish sales without NIF below the simplified-invoice threshold are sent to Quaderno without the
-  customer's email and without the stored Quaderno contact, so Quaderno issues a receipt (simplified
-  invoice). With an email on the contact Quaderno issued an invoice without the customer's NIF,
-  which the AEAT accepted with error 2006 and without a verification code (Quaderno sandbox,
-  2026-11-25). New setting *Pass the customer's email to Quaderno for simplified invoices*
-  (default No). Such a sale is not remembered as the registered customer's Quaderno contact.
-- Install checklist: activate Verifactu before the first live invoice; check the first live B2C
+- `ProviderInterface`: new methods `contactHasTaxId()` and `createContact()`.
+- Install checklist: activate Verifactu before the first live invoice; check that the first live B2C
   document is a receipt.
 
 ## [0.1.2] - 2026-11-25

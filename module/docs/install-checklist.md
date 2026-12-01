@@ -87,9 +87,9 @@ Decisions marked *(adviser)* are tax decisions: agree them with your asesor / ge
 - [ ] Activate Verifactu in Quaderno **before** the first live invoice: documents dated before the
       activation are not sent to the AEAT, and Quaderno reports no error for them.
 - [ ] **First live B2C document** (Spanish consumer, no NIF, below the threshold): check in Quaderno
-      that it is a **receipt** (simplified invoice, receipt series) with AEAT state `Correcto`, not an
-      invoice. With *Pass the customer's email for simplified invoices* = Yes, Quaderno issues an
-      invoice without the customer's NIF instead, which the AEAT accepts with error 2006.
+      that it is a **receipt** (simplified invoice) with AEAT state `Correcto`. If it is an invoice,
+      check that its contact in Quaderno has no tax ID and that the receipt threshold is the same in
+      Quaderno and in Magento.
 
 ## Not covered by v0.1
 

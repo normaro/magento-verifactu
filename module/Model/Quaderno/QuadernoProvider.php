@@ -8,6 +8,7 @@ namespace Normaro\Verifactu\Model\Quaderno;
 
 use Normaro\Verifactu\Api\ProviderInterface;
 use Normaro\Verifactu\Model\Document;
+use Normaro\Verifactu\Model\Provider\CustomerData;
 use Normaro\Verifactu\Model\Provider\DocumentData;
 use Normaro\Verifactu\Model\Provider\Exception\DuplicateException;
 use Normaro\Verifactu\Model\Provider\Exception\PermanentException;
@@ -112,6 +113,35 @@ class QuadernoProvider implements ProviderInterface
         }
         $body = $this->client->get($endpoint . '/' . rawurlencode($providerId), [], $storeId);
         return $this->responseParser->parse($body, $type);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function contactHasTaxId(string $contactId, int $storeId): ?bool
+    {
+        try {
+            $body = $this->client->get('contacts/' . rawurlencode($contactId), [], $storeId);
+        } catch (HttpException $e) {
+            if ($e->getHttpStatus() === 404) {
+                return null;
+            }
+            throw $e;
+        }
+        return isset($body['id']) ? !empty($body['tax_id']) : null;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function createContact(CustomerData $customer, int $storeId): string
+    {
+        $body = $this->client->post('contacts', $this->payloadBuilder->contact($customer), $storeId);
+        $contactId = (string)($body['id'] ?? '');
+        if ($contactId === '') {
+            throw new PermanentException(__('Quaderno returned no contact ID.'));
+        }
+        return $contactId;
     }
 
     /**

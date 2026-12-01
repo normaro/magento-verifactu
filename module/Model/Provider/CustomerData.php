@@ -32,7 +32,7 @@ class CustomerData
      * @param string|null $region
      * @param string|null $email
      * @param string|null $contactId existing provider contact
-     * @param bool $detached sent without email and stored contact (simplified invoice, see detached())
+     * @param bool $simplified sale without tax ID below the limit: needs a contact without a tax ID
      */
     public function __construct(
         public readonly string $kind,
@@ -47,20 +47,39 @@ class CustomerData
         public readonly ?string $region = null,
         public readonly ?string $email = null,
         public readonly ?string $contactId = null,
-        public readonly bool $detached = false
+        public readonly bool $simplified = false
     ) {
     }
 
     /**
-     * The same customer without email and without the stored provider contact.
-     *
-     * Quaderno issues a full invoice instead of a simplified one (receipt) when the contact has an
-     * email (Quaderno sandbox, 2026-11-25); a detached customer is also not remembered as the
-     * registered customer's contact.
+     * Customer of a simplified sale: the contact stored for sales with a tax ID is dropped, the email stays.
      *
      * @return self
      */
-    public function detached(): self
+    public function asSimplified(): self
+    {
+        return $this->copy(null, true);
+    }
+
+    /**
+     * The same customer with this provider contact.
+     *
+     * @param string $contactId
+     * @return self
+     */
+    public function withContact(string $contactId): self
+    {
+        return $this->copy($contactId, $this->simplified);
+    }
+
+    /**
+     * Copy with another contact and simplified mark.
+     *
+     * @param string|null $contactId
+     * @param bool $simplified
+     * @return self
+     */
+    private function copy(?string $contactId, bool $simplified): self
     {
         return new self(
             $this->kind,
@@ -73,9 +92,9 @@ class CustomerData
             $this->city,
             $this->postcode,
             $this->region,
-            null,
-            null,
-            true
+            $this->email,
+            $contactId,
+            $simplified
         );
     }
 }

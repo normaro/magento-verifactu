@@ -76,6 +76,8 @@
                 comment="sandbox or live"/>
         <column xsi:type="varchar" name="contact_id" nullable="false" length="32"
                 comment="Provider contact ID"/>
+        <column xsi:type="varchar" name="simplified_contact_id" nullable="true" length="32"
+                comment="Provider contact ID without a tax ID, for simplified sales"/>
         <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
                 default="CURRENT_TIMESTAMP" comment="Updated at"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">

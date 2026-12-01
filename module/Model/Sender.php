@@ -42,6 +42,7 @@ class Sender
      * @param AdminNotifier $notifier
      * @param DateTime $dateTime
      * @param Logger $logger
+     * @param SimplifiedContact $simplifiedContact
      */
     public function __construct(
         private readonly DocumentRepository $documentRepository,
@@ -51,7 +52,8 @@ class Sender
         private readonly ContactRecorder $contactRecorder,
         private readonly AdminNotifier $notifier,
         private readonly DateTime $dateTime,
-        private readonly Logger $logger
+        private readonly Logger $logger,
+        private readonly SimplifiedContact $simplifiedContact
     ) {
     }
 
@@ -126,6 +128,7 @@ class Sender
     {
         $row->setData('attempts', (int)$row->getData('attempts') + 1);
         try {
+            $data = $this->simplifiedContact->prepare($row, $data, $order);
             $result = $this->provider->send($data);
         } catch (TransientException $e) {
             $this->fail($row, (string)$e->getMessage(), true);

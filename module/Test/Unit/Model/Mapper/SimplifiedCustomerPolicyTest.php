@@ -12,23 +12,19 @@ use Normaro\Verifactu\Model\Provider\CustomerData;
 use PHPUnit\Framework\TestCase;
 
 /**
- * A Spanish sale without NIF below the limit goes without email and stored contact (simplified invoice).
+ * A Spanish sale without NIF below the limit is marked as simplified; the email is kept.
  */
 class SimplifiedCustomerPolicyTest extends TestCase
 {
     /**
-     * Policy with the given "pass email" setting and a 3000 EUR limit.
+     * Policy with a 3000 EUR limit.
      *
-     * @SuppressWarnings(PHPMD.BooleanArgumentFlag) test helper: the flag is the config value under test
-     *
-     * @param bool $passEmail
      * @return SimplifiedCustomerPolicy
      */
-    private function policy(bool $passEmail = false): SimplifiedCustomerPolicy
+    private function policy(): SimplifiedCustomerPolicy
     {
         $config = $this->createStub(Config::class);
         $config->method('getThreshold')->willReturn(3000.0);
-        $config->method('isSimplifiedEmailPassed')->willReturn($passEmail);
         return new SimplifiedCustomerPolicy($config);
     }
 
@@ -58,17 +54,16 @@ class SimplifiedCustomerPolicyTest extends TestCase
     }
 
     /**
-     * Below the limit, Spanish, no NIF: email and contact are dropped, the rest is kept.
+     * Below the limit, Spanish, no NIF: marked, without the stored contact; email and address are kept.
      *
      * @return void
      */
-    public function testSpanishSaleWithoutNifBelowTheLimitIsDetached(): void
+    public function testSpanishSaleWithoutNifBelowTheLimitIsSimplified(): void
     {
-        $result = $this->policy()->apply($this->customer(), 29.04, 1);
-        $this->assertTrue($result->detached);
-        $this->assertNull($result->email);
+        $result = $this->policy()->apply($this->customer(), 2999.99, 1);
+        $this->assertTrue($result->simplified);
         $this->assertNull($result->contactId);
-        $this->assertSame('Ana', $result->firstName);
+        $this->assertSame('ana@example.com', $result->email);
         $this->assertSame('Calle Mayor 1', $result->street1);
         $this->assertSame('03001', $result->postcode);
     }
@@ -104,16 +99,5 @@ class SimplifiedCustomerPolicyTest extends TestCase
     {
         $customer = $this->customer('DE');
         $this->assertSame($customer, $this->policy()->apply($customer, 29.04, 1));
-    }
-
-    /**
-     * The merchant chose to pass the email: unchanged.
-     *
-     * @return void
-     */
-    public function testEmailIsPassedWhenConfigured(): void
-    {
-        $customer = $this->customer();
-        $this->assertSame($customer, $this->policy(true)->apply($customer, 29.04, 1));
     }
 }

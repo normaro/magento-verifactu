@@ -10,12 +10,10 @@ use Normaro\Verifactu\Model\Config;
 use Normaro\Verifactu\Model\Provider\CustomerData;
 
 /**
- * Customer of a sale that must become a simplified invoice: sent without email and stored contact.
+ * Marks the customer of a sale that must become a simplified invoice: a Spanish sale without NIF
+ * below the simplified invoice limit. It must not use a provider contact that has a tax ID.
  *
- * Quaderno issues a full invoice instead of a simplified invoice (receipt) when the customer's
- * contact has an email, and the AEAT accepts that invoice without the customer's NIF with error
- * 2006 (Quaderno sandbox, 2026-11-25). For a Spanish sale without NIF below the simplified
- * invoice limit the customer is therefore detached, unless the merchant chose to pass the email.
+ * No provider call here: the contact is chosen when the sale is sent, see Model\SimplifiedContact.
  */
 class SimplifiedCustomerPolicy
 {
@@ -28,7 +26,7 @@ class SimplifiedCustomerPolicy
     }
 
     /**
-     * The customer as sent for this sale.
+     * The customer, marked when the sale must be a simplified invoice.
      *
      * @param CustomerData $customer
      * @param float $grandTotal sale total incl. IVA
@@ -40,10 +38,9 @@ class SimplifiedCustomerPolicy
         if ($customer->country !== 'ES'
             || ($customer->taxId !== null && $customer->taxId !== '')
             || $grandTotal >= $this->config->getThreshold($storeId)
-            || $this->config->isSimplifiedEmailPassed($storeId)
         ) {
             return $customer;
         }
-        return $customer->detached();
+        return $customer->asSimplified();
     }
 }

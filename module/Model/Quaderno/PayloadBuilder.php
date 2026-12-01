@@ -49,6 +49,17 @@ class PayloadBuilder
     }
 
     /**
+     * Body of POST /contacts: the customer without a contact ID and without a tax ID.
+     *
+     * @param CustomerData $customer
+     * @return array<string,string>
+     */
+    public function contact(CustomerData $customer): array
+    {
+        return array_diff_key($this->customer($customer), ['id' => true, 'tax_id' => true]);
+    }
+
+    /**
      * Full customer data of a sale.
      *
      * @param CustomerData $customer

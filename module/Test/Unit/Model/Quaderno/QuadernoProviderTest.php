@@ -190,6 +190,76 @@ class QuadernoProviderTest extends TestCase
     }
 
     /**
+     * The tax ID of a contact: present, empty, or no such contact (404).
+     *
+     * @return void
+     */
+    public function testContactHasTaxId(): void
+    {
+        $this->client->method('get')->willReturnCallback(static function (string $path): array {
+            if ($path === 'contacts/404') {
+                throw new HttpException(__('not found'), null, 0, 404);
+            }
+            return ['id' => 1, 'tax_id' => $path === 'contacts/1' ? '12345678Z' : null];
+        });
+
+        $this->assertTrue($this->provider->contactHasTaxId('1', 1));
+        $this->assertFalse($this->provider->contactHasTaxId('2', 1));
+        $this->assertNull($this->provider->contactHasTaxId('404', 1));
+    }
+
+    /**
+     * Other 4xx answers to the contact check (e.g. a wrong API key) are errors, not "no such contact".
+     *
+     * @return void
+     */
+    public function testContactCheckErrorIsRethrown(): void
+    {
+        $this->client->method('get')->willThrowException(new HttpException(__('unauthorized'), null, 0, 401));
+
+        $this->expectException(HttpException::class);
+        $this->provider->contactHasTaxId('1', 1);
+    }
+
+    /**
+     * A contact is created with the email, never with a contact ID or a tax ID.
+     *
+     * @return void
+     */
+    public function testCreateContactSendsNoTaxIdAndNoContactId(): void
+    {
+        $customer = new CustomerData(
+            'person',
+            'Ana',
+            'Prueba',
+            'ES',
+            '12345678Z',
+            null,
+            null,
+            null,
+            null,
+            null,
+            'ana@example.com',
+            '9795220'
+        );
+        $this->client->expects($this->once())->method('post')
+            ->with(
+                'contacts',
+                [
+                    'kind' => 'person',
+                    'first_name' => 'Ana',
+                    'last_name' => 'Prueba',
+                    'country' => 'ES',
+                    'email' => 'ana@example.com',
+                ],
+                1
+            )
+            ->willReturn(['id' => 9969601]);
+
+        $this->assertSame('9969601', $this->provider->createContact($customer, 1));
+    }
+
+    /**
      * 422 "processor_id has already been taken" (Quaderno sandbox).
      *
      * @return HttpException
