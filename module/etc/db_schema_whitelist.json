@@ -13,6 +13,7 @@
             "quaderno_contact_id": true,
             "number": true,
             "type": true,
+            "expected_type": true,
             "status": true,
             "aeat_status": true,
             "verification_permalink": true,

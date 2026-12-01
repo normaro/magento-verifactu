@@ -9,7 +9,7 @@ Decisions marked *(adviser)* are tax decisions: agree them with your asesor / ge
 - [ ] The seller is **not** in País Vasco or Navarra (they use TicketBAI, not Verifactu).
 - [ ] The seller is **not** an SII taxpayer (SII taxpayers are outside Verifactu).
 - [ ] The seller is **not** established in Canarias, Ceuta or Melilla, and does not apply
-      recargo de equivalencia: not supported in v0.1.
+      recargo de equivalencia: not supported.
 
 ## 2. Quaderno
 
@@ -61,7 +61,7 @@ Decisions marked *(adviser)* are tax decisions: agree them with your asesor / ge
       credit notes as PDF in your emails" adds the PDF. With it off, the customer finds the PDF
       and the AEAT link in the order view only. Check the email template and language in
       Settings › Email templates.
-- [ ] Gift cards: not supported in v0.1. Orders paid partly with a gift card are blocked
+- [ ] Gift cards: not supported. Orders paid partly with a gift card are blocked
       (totals do not add up), and the module cannot tell a multi-purpose card sold as a
       product from an ordinary product *(adviser before selling gift cards)*.
 
@@ -89,9 +89,11 @@ Decisions marked *(adviser)* are tax decisions: agree them with your asesor / ge
 - [ ] **First live B2C document** (Spanish consumer, no NIF, below the threshold): check in Quaderno
       that it is a **receipt** (simplified invoice) with AEAT state `Correcto`. If it is an invoice,
       check that its contact in Quaderno has no tax ID and that the receipt threshold is the same in
-      Quaderno and in Magento.
+      Quaderno and in Magento (the module also raises an admin notification).
+- [ ] **First live receipt, if Quaderno emails the customer (Autosend on):** check that the email from
+      Quaderno arrived. This cannot be tested in the Quaderno sandbox.
 
-## Not covered by v0.1
+## Not covered
 
 One credit memo per invoice; adjustment refunds and fees; gift cards; a full invoice replacing
 an earlier simplified invoice (do it by hand in Quaderno); webhooks (the AEAT state is polled).

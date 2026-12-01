@@ -104,3 +104,5 @@
 "Accepted with errors","Accepted with errors"
 "Rejected","Rejected"
 "Credit memo","Credit memo"
+"Expected a simplified invoice, Quaderno issued a full invoice: check the contact's tax ID.","Expected a simplified invoice, Quaderno issued a full invoice: check the contact's tax ID."
+"Verifactu: %1 is a full invoice instead of a simplified one","Verifactu: %1 is a full invoice instead of a simplified one"

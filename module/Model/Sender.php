@@ -127,6 +127,7 @@ class Sender
     private function send(Document $row, DocumentData $data, Order $order): void
     {
         $row->setData('attempts', (int)$row->getData('attempts') + 1);
+        $row->setData('expected_type', $data->customer->simplified ? Document::TYPE_RECEIPT : null);
         try {
             $data = $this->simplifiedContact->prepare($row, $data, $order);
             $result = $this->provider->send($data);
@@ -152,6 +153,7 @@ class Sender
     private function store(Document $row, ProviderResult $result, ?DocumentData $data): void
     {
         $previous = (string)$row->getData('status');
+        $wasUnexpected = $row->isUnexpectedInvoice();
         $row->addData([
             'quaderno_id' => $result->providerId,
             'quaderno_contact_id' => $result->contactId ?? $row->getData('quaderno_contact_id'),
@@ -164,8 +166,8 @@ class Sender
             'pdf_url' => $result->pdfUrl,
             'issue_date' => $result->issueDate,
             'next_attempt_at' => null,
-            'last_error' => $this->notes($result, $data),
         ]);
+        $row->setData('last_error', $this->notes($row, $result, $data));
         $this->documentRepository->save($row);
         $this->logger->status(
             $row->getId(),
@@ -177,18 +179,26 @@ class Sender
         if ($previous !== $result->status && in_array($result->status, self::NOTIFY_STATUSES, true)) {
             $this->notifier->notify($row);
         }
+        if (!$wasUnexpected && $row->isUnexpectedInvoice()) {
+            $this->notifier->notifyUnexpectedInvoice($row); // once: later refreshes find it already set
+        }
     }
 
     /**
-     * AEAT message and a total mismatch, if any.
+     * Unexpected document type, AEAT message and a total mismatch, if any.
      *
+     * @param Document $row with the new type and status
      * @param ProviderResult $result
      * @param DocumentData|null $data
      * @return string|null
      */
-    private function notes(ProviderResult $result, ?DocumentData $data): ?string
+    private function notes(Document $row, ProviderResult $result, ?DocumentData $data): ?string
     {
         $notes = [];
+        if ($row->isUnexpectedInvoice()) {
+            $notes[] = (string)__('Expected a simplified invoice, Quaderno issued a full invoice:'
+                . ' check the contact\'s tax ID.');
+        }
         if ($result->aeatMessage !== null) {
             $notes[] = 'AEAT: ' . $result->aeatMessage;
         }

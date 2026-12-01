@@ -62,7 +62,7 @@ jobs:
           composer config audit.block-insecure false
           composer config repositories.verifactu \
             '{"type": "path", "url": "${{ github.workspace }}/module", "options": {"symlink": false}}'
-          composer require --no-update normaro/module-verifactu:^0.1
+          composer require --no-update 'normaro/module-verifactu:>=0.1'
           composer require --dev --no-update phpmd/phpmd:2.15.0 pdepend/pdepend:^2.16 ${{ matrix.stan }}
           composer update --no-progress --ignore-platform-req='ext-*'
           # the runner image ships /var/www/html (apache): replace it, do not link inside it

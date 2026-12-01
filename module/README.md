@@ -107,7 +107,7 @@ Recommended Magento setup:
 Data sent to Quaderno: customer name, company, NIF / VAT number, billing address, email, order
 lines (description, SKU, amount, IVA rate), payment method, Magento order and invoice numbers.
 
-## Limitations of v0.1
+## Limitations
 
 - One credit memo per invoice: Quaderno links only one refund to an invoice through the API.
 - Adjustment refunds / fees and gift cards are blocked (lines do not add up).

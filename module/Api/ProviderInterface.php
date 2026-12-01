@@ -13,7 +13,7 @@ use Normaro\Verifactu\Model\Provider\Exception\TransientException;
 use Normaro\Verifactu\Model\Provider\ProviderResult;
 
 /**
- * Certified Verifactu provider (Quaderno in v0.1).
+ * Certified Verifactu provider (Quaderno).
  *
  * @api
  */

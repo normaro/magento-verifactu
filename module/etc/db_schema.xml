@@ -31,6 +31,8 @@
                 comment="Provider document number (serie + number)"/>
         <column xsi:type="varchar" name="type" nullable="true" length="16"
                 comment="invoice, receipt or credit"/>
+        <column xsi:type="varchar" name="expected_type" nullable="true" length="16"
+                comment="receipt = sent as a simplified sale; null = no expectation"/>
         <column xsi:type="varchar" name="status" nullable="false" length="32" default="pending"
                 comment="Document status"/>
         <column xsi:type="varchar" name="aeat_status" nullable="true" length="32"

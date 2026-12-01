@@ -3,7 +3,9 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-01
+
+Run `bin/magento setup:upgrade` after the update: two new database columns.
 
 ### Fixed
 
@@ -16,11 +18,17 @@ versions follow [Semantic Versioning](https://semver.org/).
   column `verifactu_customer_contact.simplified_contact_id`); a guest gets a new contact per sale. The
   contact ID is saved on the document before sending, for retries and Resend. The email is still sent.
 
+### Added
+
+- If Quaderno still issues a full invoice for such a sale, the document says so and an admin
+  notification is raised once; the status stays issued (new column `verifactu_document.expected_type`).
+
 ### Changed
 
-- `ProviderInterface`: new methods `contactHasTaxId()` and `createContact()`.
+- `ProviderInterface`: new methods `contactHasTaxId()` and `createContact()`. Other implementations of
+  the interface must add them.
 - Install checklist: activate Verifactu before the first live invoice; check that the first live B2C
-  document is a receipt.
+  document is a receipt and, with Autosend on, that Quaderno's email arrived.
 
 ## [0.1.2] - 2026-11-25
 

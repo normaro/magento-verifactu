@@ -93,7 +93,7 @@ fixing the data a **Resend** button sends it.
 - A credit memo whose invoice was not issued, a second credit memo for the same invoice, or a
   credit memo above the invoice total.
 
-## Limitations of v0.1
+## Limitations
 
 - One credit memo per invoice.
 - Adjustment refunds, fees and gift cards are not supported (blocked).
