@@ -56,8 +56,7 @@ class EmailNotice extends AbstractBlock implements RendererInterface
         if ($mode === Config::EMAIL_QUADERNO) {
             $text = (string)__(
                 'Customer emails: Quaderno. Magento sends no invoice or credit memo emails for these documents;'
-                . ' switch on Autosend in Quaderno (Settings > Document preferences > Billing). Simplified'
-                . ' invoices sent without the customer\'s email are emailed by Magento after issue.'
+                . ' switch on Autosend in Quaderno (Settings > Document preferences > Billing).'
             );
             return '<div class="message message-notice verifactu-email-notice">'
                 . $this->escaper->escapeHtml($text) . '</div>';

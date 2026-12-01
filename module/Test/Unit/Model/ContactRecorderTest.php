@@ -16,7 +16,7 @@ use Normaro\Verifactu\Model\ResourceModel\CustomerContact;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The provider contact of a registered customer is remembered, unless the sale was sent detached.
+ * The provider contact of a registered customer is remembered, unless the sale was simplified.
  */
 class ContactRecorderTest extends TestCase
 {
@@ -105,17 +105,17 @@ class ContactRecorderTest extends TestCase
     }
 
     /**
-     * A detached sale (simplified invoice, no email) must not become the customer's contact.
+     * A simplified sale is sent with its own contact, which must not replace the customer's other one.
      *
      * @return void
      */
-    public function testDetachedSaleIsNotStored(): void
+    public function testContactOfASimplifiedSaleIsNotStored(): void
     {
         $contacts = $this->createMock(CustomerContact::class);
         $contacts->expects($this->never())->method('save');
         $config = $this->createStub(Config::class);
         $config->method('getEnvironment')->willReturn('sandbox');
-        $customer = $this->customer('9795220')->detached();
+        $customer = $this->customer()->asSimplified()->withContact('9926740');
         (new ContactRecorder($contacts, $config))
             ->record($this->order(), $this->document($customer), $this->providerResult());
     }

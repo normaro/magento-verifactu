@@ -44,6 +44,8 @@ class Sender
      * @param DateTime $dateTime
      * @param Logger $logger
      * @param Dispatcher $emailDispatcher
+     * @param SimplifiedContact $simplifiedContact
+     * @SuppressWarnings(PHPMD.ExcessiveParameterList) injected services, one per step of a send
      */
     public function __construct(
         private readonly DocumentRepository $documentRepository,
@@ -54,7 +56,8 @@ class Sender
         private readonly AdminNotifier $notifier,
         private readonly DateTime $dateTime,
         private readonly Logger $logger,
-        private readonly Dispatcher $emailDispatcher
+        private readonly Dispatcher $emailDispatcher,
+        private readonly SimplifiedContact $simplifiedContact
     ) {
     }
 
@@ -129,6 +132,7 @@ class Sender
     {
         $row->setData('attempts', (int)$row->getData('attempts') + 1);
         try {
+            $data = $this->simplifiedContact->prepare($row, $data, $order);
             $result = $this->provider->send($data);
         } catch (TransientException $e) {
             $this->fail($row, (string)$e->getMessage(), true);

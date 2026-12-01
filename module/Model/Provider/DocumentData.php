@@ -42,6 +42,28 @@ class DocumentData
     }
 
     /**
+     * The same document for this customer.
+     *
+     * @param CustomerData $customer
+     * @return self
+     */
+    public function withCustomer(CustomerData $customer): self
+    {
+        return new self(
+            $this->transactionType,
+            $this->processorId,
+            $this->currency,
+            $customer,
+            $this->lines,
+            $this->grandTotal,
+            $this->storeId,
+            $this->paymentMethod,
+            $this->poNumber,
+            $this->originalCreatedAt
+        );
+    }
+
+    /**
      * Sum of line amounts, rounded to cents.
      *
      * @return float

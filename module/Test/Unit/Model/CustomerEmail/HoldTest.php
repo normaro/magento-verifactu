@@ -8,7 +8,6 @@ namespace Normaro\Verifactu\Test\Unit\Model\CustomerEmail;
 
 use Magento\Sales\Model\Order\Invoice;
 use Normaro\Verifactu\Model\Config;
-use Normaro\Verifactu\Model\CustomerEmail\DetachedSale;
 use Normaro\Verifactu\Model\CustomerEmail\Gate;
 use Normaro\Verifactu\Model\CustomerEmail\Hold;
 use Normaro\Verifactu\Model\Document;
@@ -24,7 +23,7 @@ class HoldTest extends TestCase
     /**
      * Hold for a module state.
      *
-     * @param array{enabled?:bool,mode?:string,status?:string|null,detached?:bool,gate?:bool} $state
+     * @param array{enabled?:bool,mode?:string,status?:string|null,gate?:bool} $state
      * @return Hold
      */
     private function hold(array $state): Hold
@@ -40,13 +39,11 @@ class HoldTest extends TestCase
             $row->method('getData')->willReturnMap([['status', null, $status]]);
         }
         $repository->method('findBySource')->willReturn($row);
-        $detached = $this->createStub(DetachedSale::class);
-        $detached->method('isDetached')->willReturn($state['detached'] ?? false);
         $gate = new Gate();
         if ($state['gate'] ?? false) {
             $gate->openForManualSend();
         }
-        return new Hold($config, $gate, $repository, $detached);
+        return new Hold($config, $gate, $repository);
     }
 
     /**
@@ -97,19 +94,20 @@ class HoldTest extends TestCase
     }
 
     /**
-     * Quaderno mode: Quaderno sends, except a sale sent without the customer's email.
+     * Quaderno mode: Quaderno sends, Magento never does.
      *
      * @return void
      */
-    public function testQuadernoModeFallsBackForDetachedSales(): void
+    public function testQuadernoModeNeverSendsFromMagento(): void
     {
         $this->assertSame(
             CustomerEmail::STATUS_QUADERNO,
             $this->hold(['mode' => Config::EMAIL_QUADERNO])->decide($this->invoice())
         );
         $this->assertSame(
-            CustomerEmail::STATUS_PENDING,
-            $this->hold(['mode' => Config::EMAIL_QUADERNO, 'detached' => true])->decide($this->invoice())
+            CustomerEmail::STATUS_QUADERNO,
+            $this->hold(['mode' => Config::EMAIL_QUADERNO, 'status' => Document::STATUS_ISSUED])
+                ->decide($this->invoice())
         );
     }
 }

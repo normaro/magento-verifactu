@@ -47,7 +47,7 @@ class CheckSalesEmails implements ObserverInterface
     {
         [$scope, $code] = $this->scope($observer);
         $mode = (string)$this->scopeConfig->getValue(Config::XML_CUSTOMER_EMAIL_MODE, $scope, $code);
-        if ($mode !== Config::EMAIL_AFTER_ISSUE && $mode !== Config::EMAIL_QUADERNO) {
+        if ($mode !== Config::EMAIL_AFTER_ISSUE) {
             return;
         }
         $off = [];
@@ -62,7 +62,7 @@ class CheckSalesEmails implements ObserverInterface
         $text = (string)__(
             'Customer emails "%1" needs Stores > Configuration > Sales > Sales Emails > %2 > Enabled = Yes:'
             . ' otherwise Magento sends no email after the Verifactu invoice is issued.',
-            $mode === Config::EMAIL_AFTER_ISSUE ? __('After issue') : __('Quaderno'),
+            __('After issue'),
             implode(' / ', $off)
         );
         $this->messageManager->addWarningMessage($text);

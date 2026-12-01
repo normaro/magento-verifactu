@@ -56,7 +56,6 @@ sends and fetches the AEAT state. Without a consumer every document stays `queue
 | Private API key | stored encrypted |
 | Send invoices | **On capture** (default: only paid invoices) or **On invoice** (every invoice) |
 | Simplificada threshold, EUR | must equal the receipts threshold in Quaderno; Spanish orders without NIF at or above it are blocked |
-| Pass the customer's email for simplified invoices | **No** (default): Spanish orders without NIF below the threshold go to Quaderno without the customer's email and stored contact, so Quaderno issues a receipt; with the email it issues an invoice without NIF, which the AEAT accepts with error 2006. With No, Quaderno does not email these receipts; the PDF and AEAT link are in the customer's order view |
 | Debug logging | writes every Quaderno request and response to `var/log/verifactu.log` |
 | IVA mapping | every product tax class used in orders, and the shipping tax class, mapped to a Quaderno tax code (standard / reduced / exempt) |
 
@@ -76,8 +75,7 @@ Recommended Magento setup:
     resent; "Send Email" on the Magento page always sends at once;
   - **Quaderno**: Magento sends no invoice / credit memo emails for these documents; switch on
     "Autosend all automatic invoices and credit notes" in Quaderno (Settings › Document preferences
-    › Billing; off by default). Simplified invoices sent without the customer's email are emailed
-    by Magento after issue (Quaderno has no address for them);
+    › Billing; off by default);
   - **As is** (default after an upgrade): Magento sends its own email when the document is saved,
     with the Magento number and before Quaderno issues anything: disable those emails or change
     their templates;
@@ -89,6 +87,12 @@ Recommended Magento setup:
 - **Invoice → Quaderno invoice or receipt.** Customer name, NIF / VAT number, billing address,
   lines with the amount after discount and the IVA rate, shipping as its own line. Quaderno
   decides invoice vs receipt and assigns series, number and issue date.
+- **Simplified sales use a Quaderno contact without a tax ID.** Quaderno issues a full invoice when
+  the customer's contact has a tax ID, even if the sale has none, and it finds contacts by email.
+  So a Spanish sale without NIF below the threshold always names a contact that was checked right
+  before sending; if it has got a tax ID, a new one is created. A registered customer has up to two
+  contacts in use (one for these sales, one for the others); a guest gets a new contact for each
+  of these sales. The customer's email is sent as usual.
 - **Credit memo → credit note** linked to the original invoice or receipt.
 - Stores the Quaderno number, type, AEAT state, verification link, AEAT QR URL and PDF link;
   shown on the invoice / credit memo page, in the sales grids, in **Sales › Operations ›

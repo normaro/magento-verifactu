@@ -41,6 +41,7 @@
             "customer_id": true,
             "environment": true,
             "contact_id": true,
+            "simplified_contact_id": true,
             "updated_at": true
         },
         "constraint": {

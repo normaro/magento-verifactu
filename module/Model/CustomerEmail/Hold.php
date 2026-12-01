@@ -24,13 +24,11 @@ class Hold
      * @param Config $config
      * @param Gate $gate
      * @param DocumentRepository $documentRepository
-     * @param DetachedSale $detachedSale
      */
     public function __construct(
         private readonly Config $config,
         private readonly Gate $gate,
-        private readonly DocumentRepository $documentRepository,
-        private readonly DetachedSale $detachedSale
+        private readonly DocumentRepository $documentRepository
     ) {
     }
 
@@ -52,7 +50,7 @@ class Hold
         if ($mode === Config::EMAIL_AS_IS) {
             return null;
         }
-        if ($mode === Config::EMAIL_QUADERNO && !$this->detachedSale->isDetached($document)) {
+        if ($mode === Config::EMAIL_QUADERNO) {
             return CustomerEmail::STATUS_QUADERNO;
         }
         return $this->isIssued($document) ? null : CustomerEmail::STATUS_PENDING;
