@@ -10,6 +10,7 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Sales\Model\Order;
 use Normaro\Verifactu\Api\ProviderInterface;
+use Normaro\Verifactu\Model\CustomerEmail\Dispatcher;
 use Normaro\Verifactu\Model\Log\Logger;
 use Normaro\Verifactu\Model\Precheck\PrecheckResult;
 use Normaro\Verifactu\Model\Provider\DocumentData;
@@ -42,7 +43,9 @@ class Sender
      * @param AdminNotifier $notifier
      * @param DateTime $dateTime
      * @param Logger $logger
+     * @param Dispatcher $emailDispatcher
      * @param SimplifiedContact $simplifiedContact
+     * @SuppressWarnings(PHPMD.ExcessiveParameterList) injected services, one per step of a send
      */
     public function __construct(
         private readonly DocumentRepository $documentRepository,
@@ -53,6 +56,7 @@ class Sender
         private readonly AdminNotifier $notifier,
         private readonly DateTime $dateTime,
         private readonly Logger $logger,
+        private readonly Dispatcher $emailDispatcher,
         private readonly SimplifiedContact $simplifiedContact
     ) {
     }
@@ -181,6 +185,9 @@ class Sender
         }
         if (!$wasUnexpected && $row->isUnexpectedInvoice()) {
             $this->notifier->notifyUnexpectedInvoice($row); // once: later refreshes find it already set
+        }
+        if (in_array($result->status, [Document::STATUS_ISSUED, Document::STATUS_ISSUED_WITH_WARNING], true)) {
+            $this->emailDispatcher->afterIssued($row);
         }
     }
 

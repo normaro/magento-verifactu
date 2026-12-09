@@ -10,6 +10,7 @@ use Magento\Framework\Stdlib\DateTime\DateTime;
 use Normaro\Verifactu\Api\ProviderInterface;
 use Normaro\Verifactu\Model\AdminNotifier;
 use Normaro\Verifactu\Model\ContactRecorder;
+use Normaro\Verifactu\Model\CustomerEmail\Dispatcher;
 use Normaro\Verifactu\Model\Document;
 use Normaro\Verifactu\Model\DocumentRepository;
 use Normaro\Verifactu\Model\Log\Logger;
@@ -127,6 +128,7 @@ class SenderTest extends TestCase
             $notifier,
             $this->createStub(DateTime::class),
             $this->createStub(Logger::class),
+            $this->createStub(Dispatcher::class),
             $this->createStub(SimplifiedContact::class)
         );
     }

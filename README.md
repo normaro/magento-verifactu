@@ -55,11 +55,14 @@ bin/magento cache:flush
 4. Go live only after the sandbox works: switch the environment and the API credentials to
    your live Quaderno account.
 
-**Customer emails.** Magento sends its own invoice and credit memo emails with the Magento number,
-before Quaderno issues the Verifactu invoice. Disable them (Stores › Configuration › Sales › Sales
-Emails › Invoice / Credit Memo) or change their templates so they do not look like an invoice.
-The legal invoice is Quaderno's: PDF and AEAT link in the customer's order view, and by email
-when "Autosend all automatic invoices and credit notes" is on in Quaderno (Document preferences).
+**Customer emails** (Stores › Configuration › Sales › Verifactu › Customer emails). *After issue*
+(recommended) holds Magento's invoice and credit memo emails until Quaderno has issued the
+Verifactu invoice and the AEAT has registered it, then sends them with its number, PDF and AEAT
+link. *Quaderno* leaves the emails to Quaderno ("Autosend all automatic invoices and credit
+notes" in Document preferences). *As is*, the default after an upgrade, lets Magento send its own
+emails with the Magento number before Quaderno issues anything: disable them or change their
+templates. The legal invoice is Quaderno's; its PDF and AEAT link are also in the customer's
+order view.
 
 The full list of shop settings (checkout NIF field, VIES groups for EU B2B, customer emails,
 Quaderno settings) is in [module/docs/install-checklist.md](module/docs/install-checklist.md). Module

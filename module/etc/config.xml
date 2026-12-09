@@ -16,6 +16,9 @@
                 <threshold>3000</threshold>
                 <debug>0</debug>
             </general>
+            <customer_email>
+                <mode>as_is</mode>
+            </customer_email>
         </verifactu>
     </default>
 </config>

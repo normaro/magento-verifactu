@@ -3,6 +3,22 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - unreleased
+
+Run `bin/magento setup:upgrade` after the update: new table `verifactu_customer_email`.
+
+### Added
+
+- **Customer emails** (Verifactu › Customer emails): *After issue* holds Magento's invoice and
+  credit memo email until Quaderno has issued the Verifactu invoice and the AEAT has registered it
+  (Quaderno's PDF carries the QR code only after the AEAT delivery; at most 15 minutes, checked every
+  minute by the cron job `verifactu_customer_email`), then sends it with the Verifactu number, PDF and AEAT link (template variables
+  `verifactu_number`, `verifactu_type`, `verifactu_pdf_url`, `verifactu_verification_url` and a
+  line above the items). *Quaderno* sends no Magento emails for these documents (Autosend). *As is* (default after an upgrade) keeps
+  the behaviour of earlier versions. "Send Email" in the admin always sends at once. Email state per document in the
+  Verifactu block; admin notifications when an email cannot be sent, when a blocked document holds
+  an email, and when the mode needs Sales Emails that are switched off.
+
 ## [0.2.0] - 2026-12-09
 
 Run `bin/magento setup:upgrade` after the update: two new database columns.
