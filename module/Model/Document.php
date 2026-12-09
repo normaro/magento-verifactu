@@ -109,6 +109,18 @@ class Document extends AbstractModel
     }
 
     /**
+     * Issued as a full invoice although a simplified invoice was expected (expected_type, set on sending).
+     *
+     * @return bool
+     */
+    public function isUnexpectedInvoice(): bool
+    {
+        return $this->isIssued()
+            && $this->getData('expected_type') === self::TYPE_RECEIPT
+            && $this->getData('type') === self::TYPE_INVOICE;
+    }
+
+    /**
      * Label of the provider document type (Invoice, Simplified invoice, Credit note).
      *
      * @return string

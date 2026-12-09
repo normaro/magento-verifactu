@@ -18,6 +18,7 @@ class CustomerData
      * Value object; all fields are constructor arguments.
      *
      * @SuppressWarnings(PHPMD.ExcessiveParameterList)
+     * @SuppressWarnings(PHPMD.BooleanArgumentFlag) value object: the flag is data, not a code path
      *
      * @param string $kind person or company
      * @param string $firstName person first name, or the company name
@@ -31,6 +32,7 @@ class CustomerData
      * @param string|null $region
      * @param string|null $email
      * @param string|null $contactId existing provider contact
+     * @param bool $simplified sale without tax ID below the limit: needs a contact without a tax ID
      */
     public function __construct(
         public readonly string $kind,
@@ -44,7 +46,55 @@ class CustomerData
         public readonly ?string $postcode = null,
         public readonly ?string $region = null,
         public readonly ?string $email = null,
-        public readonly ?string $contactId = null
+        public readonly ?string $contactId = null,
+        public readonly bool $simplified = false
     ) {
+    }
+
+    /**
+     * Customer of a simplified sale: the contact stored for sales with a tax ID is dropped, the email stays.
+     *
+     * @return self
+     */
+    public function asSimplified(): self
+    {
+        return $this->copy(null, true);
+    }
+
+    /**
+     * The same customer with this provider contact.
+     *
+     * @param string $contactId
+     * @return self
+     */
+    public function withContact(string $contactId): self
+    {
+        return $this->copy($contactId, $this->simplified);
+    }
+
+    /**
+     * Copy with another contact and simplified mark.
+     *
+     * @param string|null $contactId
+     * @param bool $simplified
+     * @return self
+     */
+    private function copy(?string $contactId, bool $simplified): self
+    {
+        return new self(
+            $this->kind,
+            $this->firstName,
+            $this->lastName,
+            $this->country,
+            $this->taxId,
+            $this->street1,
+            $this->street2,
+            $this->city,
+            $this->postcode,
+            $this->region,
+            $this->email,
+            $contactId,
+            $simplified
+        );
     }
 }

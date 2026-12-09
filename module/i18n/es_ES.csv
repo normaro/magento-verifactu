@@ -104,3 +104,5 @@
 "Accepted with errors","Aceptada con errores"
 "Rejected","Rechazada"
 "Credit memo","Nota de crédito"
+"Expected a simplified invoice, Quaderno issued a full invoice: check the contact's tax ID.","Se esperaba una factura simplificada y Quaderno ha emitido una factura completa: compruebe el NIF del contacto."
+"Verifactu: %1 is a full invoice instead of a simplified one","Verifactu: %1 es una factura completa en lugar de simplificada"

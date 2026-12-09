@@ -94,12 +94,7 @@ fixing the data a **Resend** button sends it.
 - A credit memo whose invoice was not issued, a second credit memo for the same invoice, or a
   credit memo above the invoice total.
 
-## Known issues
-
-- 0.1.x: a simplified sale becomes a full invoice when the Quaderno contact already has a tax ID
-  ([#1](https://github.com/normaro/magento-verifactu/issues/1)). To be fixed in 0.2.0.
-
-## Limitations of v0.1
+## Limitations
 
 - One credit memo per invoice.
 - Adjustment refunds, fees and gift cards are not supported (blocked).
@@ -115,7 +110,8 @@ The rules the module follows come from these texts (consolidated versions on the
 - [Real Decreto 1619/2012, Reglamento de facturación](https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696): invoices, simplified invoices, rectificativas.
 - [Real Decreto 1007/2023, RRSIF](https://www.boe.es/buscar/act.php?id=BOE-A-2023-24840): requirements for invoicing software (Verifactu).
 - [Orden HAC/1177/2024](https://www.boe.es/buscar/act.php?id=BOE-A-2024-22138): technical specifications, QR code.
-- [Real Decreto-ley 15/2025](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24446): current Verifactu deadlines.
+- [Real Decreto-ley 43/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701): current Verifactu deadline (pending convalidation).
+- [Real Decreto-ley 15/2025](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24446): the previous deadlines (1 January / 1 July 2027).
 
 Not legal advice.
 

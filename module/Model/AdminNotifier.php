@@ -38,6 +38,32 @@ class AdminNotifier
         $title = $status === Document::STATUS_BLOCKED
             ? (string)__('Verifactu: %1 not sent (blocked)', $document->getMagentoLabel())
             : (string)__('Verifactu: %1 is %2', $document->getMagentoLabel(), __($statusLabel));
+        $this->add($document, $title);
+    }
+
+    /**
+     * Issued as a full invoice although a simplified invoice was expected; the status stays issued.
+     *
+     * @param Document $document
+     * @return void
+     */
+    public function notifyUnexpectedInvoice(Document $document): void
+    {
+        $this->add(
+            $document,
+            (string)__('Verifactu: %1 is a full invoice instead of a simplified one', $document->getMagentoLabel())
+        );
+    }
+
+    /**
+     * Major notification with the message of the row and a link to its Magento document.
+     *
+     * @param Document $document
+     * @param string $title
+     * @return void
+     */
+    private function add(Document $document, string $title): void
+    {
         $this->notifier->addMajor(
             $title,
             (string)($document->getData('last_error') ?: __('See Sales > Operations > Verifactu Documents.')),

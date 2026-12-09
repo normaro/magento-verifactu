@@ -3,6 +3,34 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-09
+
+Run `bin/magento setup:upgrade` after the update: two new database columns.
+
+### Fixed
+
+- A Spanish sale without NIF below the simplified-invoice threshold could become a full invoice:
+  Quaderno issues one when the contact has a tax ID (for example from an earlier order with NIF),
+  even if the sale has none, and without a contact ID it finds that contact by email. Such a sale now
+  always names a Quaderno contact without a tax ID. The contact is checked right before sending
+  (`GET /contacts/{id}`) and replaced by a new one if it has got a tax ID or no longer exists. A
+  registered customer keeps one contact for these sales, next to the one for other sales (new
+  column `verifactu_customer_contact.simplified_contact_id`); a guest gets a new contact per sale. The
+  contact ID is saved on the document before sending, for retries and Resend. The email is still sent.
+  ([#1](https://github.com/normaro/magento-verifactu/issues/1))
+
+### Added
+
+- If Quaderno still issues a full invoice for such a sale, the document says so and an admin
+  notification is raised once; the status stays issued (new column `verifactu_document.expected_type`).
+
+### Changed
+
+- `ProviderInterface`: new methods `contactHasTaxId()` and `createContact()`. Other implementations of
+  the interface must add them.
+- Install checklist: activate Verifactu before the first live invoice; check that the first live B2C
+  document is a receipt and, with Autosend on, that Quaderno's email arrived.
+
 ## [0.1.2] - 2026-11-25
 
 Magento 2.4.9 / PHP 8.5 support. No change in behaviour.

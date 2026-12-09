@@ -6,13 +6,14 @@ declare(strict_types=1);
 
 namespace Normaro\Verifactu\Api;
 
+use Normaro\Verifactu\Model\Provider\CustomerData;
 use Normaro\Verifactu\Model\Provider\DocumentData;
 use Normaro\Verifactu\Model\Provider\Exception\PermanentException;
 use Normaro\Verifactu\Model\Provider\Exception\TransientException;
 use Normaro\Verifactu\Model\Provider\ProviderResult;
 
 /**
- * Certified Verifactu provider (Quaderno in v0.1).
+ * Certified Verifactu provider (Quaderno).
  *
  * @api
  */
@@ -54,4 +55,26 @@ interface ProviderInterface
      * @throws PermanentException
      */
     public function fetch(string $providerId, string $type, int $storeId): ProviderResult;
+
+    /**
+     * Whether the contact has a tax ID now; null when the contact does not exist.
+     *
+     * @param string $contactId
+     * @param int $storeId
+     * @return bool|null
+     * @throws TransientException
+     * @throws PermanentException
+     */
+    public function contactHasTaxId(string $contactId, int $storeId): ?bool;
+
+    /**
+     * Create a new contact without a tax ID, even if one with this email exists; returns its ID.
+     *
+     * @param CustomerData $customer
+     * @param int $storeId
+     * @return string
+     * @throws TransientException
+     * @throws PermanentException
+     */
+    public function createContact(CustomerData $customer, int $storeId): string;
 }

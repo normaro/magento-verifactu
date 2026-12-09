@@ -31,6 +31,8 @@
                 comment="Provider document number (serie + number)"/>
         <column xsi:type="varchar" name="type" nullable="true" length="16"
                 comment="invoice, receipt or credit"/>
+        <column xsi:type="varchar" name="expected_type" nullable="true" length="16"
+                comment="receipt = sent as a simplified sale; null = no expectation"/>
         <column xsi:type="varchar" name="status" nullable="false" length="32" default="pending"
                 comment="Document status"/>
         <column xsi:type="varchar" name="aeat_status" nullable="true" length="32"
@@ -76,6 +78,8 @@
                 comment="sandbox or live"/>
         <column xsi:type="varchar" name="contact_id" nullable="false" length="32"
                 comment="Provider contact ID"/>
+        <column xsi:type="varchar" name="simplified_contact_id" nullable="true" length="32"
+                comment="Provider contact ID without a tax ID, for simplified sales"/>
         <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
                 default="CURRENT_TIMESTAMP" comment="Updated at"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">

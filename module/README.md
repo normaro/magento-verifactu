@@ -80,6 +80,12 @@ Recommended Magento setup:
 - **Invoice → Quaderno invoice or receipt.** Customer name, NIF / VAT number, billing address,
   lines with the amount after discount and the IVA rate, shipping as its own line. Quaderno
   decides invoice vs receipt and assigns series, number and issue date.
+- **Simplified sales use a Quaderno contact without a tax ID.** Quaderno issues a full invoice when
+  the customer's contact has a tax ID, even if the sale has none, and it finds contacts by email.
+  So a Spanish sale without NIF below the threshold always names a contact that was checked right
+  before sending; if it has got a tax ID, a new one is created. A registered customer has up to two
+  contacts in use (one for these sales, one for the others); a guest gets a new contact for each
+  of these sales. The customer's email is sent as usual.
 - **Credit memo → credit note** linked to the original invoice or receipt.
 - Stores the Quaderno number, type, AEAT state, verification link, AEAT QR URL and PDF link;
   shown on the invoice / credit memo page, in the sales grids, in **Sales › Operations ›
@@ -101,7 +107,7 @@ Recommended Magento setup:
 Data sent to Quaderno: customer name, company, NIF / VAT number, billing address, email, order
 lines (description, SKU, amount, IVA rate), payment method, Magento order and invoice numbers.
 
-## Limitations of v0.1
+## Limitations
 
 - One credit memo per invoice: Quaderno links only one refund to an invoice through the API.
 - Adjustment refunds / fees and gift cards are blocked (lines do not add up).
