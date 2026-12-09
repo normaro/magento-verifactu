@@ -3,7 +3,7 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.3.0] - unreleased
+## [0.3.0] - 2026-12-09
 
 Run `bin/magento setup:upgrade` after the update: new table `verifactu_customer_email`.
 
