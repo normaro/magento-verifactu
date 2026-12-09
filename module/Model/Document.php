@@ -152,4 +152,22 @@ class Document extends AbstractModel
         $permalink = (string)$this->getData('verification_permalink');
         return $permalink !== '' && $permalink !== (string)$this->getData('aeat_qr_url') ? $permalink : null;
     }
+
+    /**
+     * Verification link for the customer: the provider's permalink, else the AEAT QR URL.
+     *
+     * Quaderno gives no permalink for a record accepted with errors (issued_with_warning), only the AEAT QR URL.
+     *
+     * @return string|null
+     */
+    public function getVerificationUrl(): ?string
+    {
+        foreach (['verification_permalink', 'aeat_qr_url'] as $field) {
+            $url = trim((string)$this->getData($field));
+            if ($url !== '') {
+                return $url;
+            }
+        }
+        return null;
+    }
 }

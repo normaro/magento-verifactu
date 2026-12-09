@@ -3,6 +3,15 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-09
+
+### Fixed
+
+- The customer email had no AEAT verification link for a record the AEAT accepted with errors
+  (*issued with warning*): Quaderno returns no verification page for it, only the AEAT QR URL. The
+  email line and `verifactu_verification_url` now fall back to the AEAT QR URL, as the Verifactu block in
+  the admin and the customer account already did.
+
 ## [0.3.0] - 2026-12-09
 
 Run `bin/magento setup:upgrade` after the update: new table `verifactu_customer_email`.

@@ -10,7 +10,7 @@ if ($row === null) {
     return;
 }
 $pdf = (string)$row->getData('pdf_url');
-$verify = (string)$row->getData('verification_permalink');
+$verify = (string)$row->getVerificationUrl();
 ?>
 <table class="verifactu-email" style="width:100%;margin:15px 0;">
     <tr>

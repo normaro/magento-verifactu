@@ -55,7 +55,7 @@ class TemplateData
             'verifactu_number' => $row ? (string)$row->getData('number') : '',
             'verifactu_type' => $type === '' ? '' : (string)__($typeLabel),
             'verifactu_pdf_url' => $row ? (string)$row->getData('pdf_url') : '',
-            'verifactu_verification_url' => $row ? (string)$row->getData('verification_permalink') : '',
+            'verifactu_verification_url' => $row ? (string)$row->getVerificationUrl() : '',
         ];
     }
 }
